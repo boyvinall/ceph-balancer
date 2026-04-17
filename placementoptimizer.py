@@ -1188,8 +1188,6 @@ class PGMoveChecker:
         overuse = False
         for stepid, tree_stepwidth in self.rule_tree_depth.items():
             use_max_allowed = self.reuses_per_step[stepid]
-
-            # as we would remove the old osd trace,
             # the item would no longer be occupied in the new trace
             old_item = old_trace[tree_stepwidth]["id"]
             # this trace now adds to the item uses:
@@ -2591,8 +2589,10 @@ elif args.mode == 'showremapped':
             sum_data_from_pp = pformatsize(sum_data_from, 2)
             sum_data_delta_pp = pformatsize(sum_data_delta, 2)
 
+#            print(f"{osdname}: {osds[osdid]['host_name']}  =>{sum_to} {sum_data_to_pp} <={sum_from} {sum_data_from_pp}"
+#                  f" (\N{Greek Capital Letter Delta}{sum_data_delta_pp}) {fullness}")
             print(f"{osdname}: {osds[osdid]['host_name']}  =>{sum_to} {sum_data_to_pp} <={sum_from} {sum_data_from_pp}"
-                  f" (\N{Greek Capital Letter Delta}{sum_data_delta_pp}) {fullness}")
+                  f" ({sum_data_delta_pp}) {fullness}")
 
             for pg, to_osd in actions["to"].items():
                 pgstatus = pg_move_status[pg]
